@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        /* reserve space for fixed navbar */
+        /*body { padding-top: 70px; }*/
+
+        /* main body area should at least fill viewport minus navbar/footer */
+        /*.body-content {
+            min-height: calc(100vh - 120px);
+            padding-top: 20px;
+        }*/
+
+        /* Sidebar styling */
+        /*.app-sidebar {
+            background: #222527;*/ /* dark matching navbar */
+            /*color: #e9ecef;
+            padding: 24px;
+            border-radius: 6px;
+        }*/
+
+        /* make sidebar sticky under the fixed navbar */
+        /*.app-sidebar.sticky {
+            position: sticky;
+            top: 70px;*/ /* same as navbar height */
+        /*}*/
+
+        /* ensure links are white and left aligned (hide Bootstrap blue) */
+        /*.app-sidebar .nav-link {
+            color: #e9ecef !important;
+            padding-left: 0;
+            text-align: left;
+        }
+        .app-sidebar .nav-link:hover,
+        .app-sidebar .nav-link:focus {
+            color: #ffffff !important;
+            text-decoration: none;
+        }*/
+
+        /* style the Menu heading */
+        /*.app-sidebar h5 {
+            text-align: left;
+            margin-bottom: 18px;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }*/        
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Mobile Management", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+               </div>
+            </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

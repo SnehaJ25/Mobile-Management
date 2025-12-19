@@ -1,0 +1,510 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+     <title>Index</title>
+   <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+   <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <script type="text/javascript">
+      $(document).ready(function () {
+                // debugger;
+                LoadData();
+                $('#btnDelete').show();
+                $('#btnEdit').hide();
+
+                $("#BtnSave").click(function () {
+                    //debugger;
+                    saveData();
+                });
+
+                $('#btnEdit').click(function () {
+                    Edit();
+                });
+
+                $('#btnDelete').click(function () {
+                    Delete();
+                });
+
+
+            });
+
+
+
+
+            function LoadData() {
+                // debugger;
+                $.ajax({
+
+                    url: "https://localhost:44330/Department/GetData",
+                    type: "GET",
+                    datatype: "json",
+ 
+                    success: function (response) {
+                        //debugger;
+                        $("#mytable tbody").empty();
+                        var html = '';
+                        $.each(response, function (index, value) {
+                            html += "<tr>"
+                            html += "<td>" + value.Company + "</td>";
+                            html += "<td>" + value.ModelName + "</td>";
+                            html += "<td>" + value.Ram + "</td>";
+                            html += "<td>" + value.InternalStorage + "</td>";
+                            html += "<td>" + value.ExapandableMemory + "</td>";
+                            html += "<td>" + value.Display + "</td>";
+                            html += "<td>" + value.RearCamera + "</td>";
+                            html += "<td>" + value.FrontCamera + "</td>";
+                            html += "<td>" + value.SimType + "</td>";
+                            html += "<td>" + value.NetworkType + "</td>";
+                            html += "<td>" + value.Fingerprint + "</td>";
+                            html += "<td>" + value.Price + "</td>";
+                            html += "<td html-id='" + value.Id + "'>" +
+                                "<span><i class='fas fa-edit' style='color:blue;cursor:pointer' onclick='GetId(" + value.Id + ")'></i></span> | " +
+                                "<span><i class='fas fa-trash-alt' style='color:red;cursor:pointer' onclick='GetDeletedID(" + value.Id + ")'></i></span>" +
+                                "</td>";
+
+                            html += "</tr>"
+                        });
+                        $("#mytable tbody").append(html);
+                    },
+                    Error: function (err) {
+                        // debugger;
+                    }
+
+                });
+            }
+
+
+
+
+            function Clear() {
+                document.getElementById('Company').value = "";
+                document.getElementById('ModelName').value = "";
+                document.getElementById('Ram').value = "";
+                document.getElementById('InternalStorage').value = "";
+                document.getElementById('ExapandableMemory').value = "";
+                document.getElementById('Display').value = "";
+                document.getElementById('RearCamera').value = "";
+                document.getElementById('FrontCamera').value = "";
+                document.getElementById('SimType').value = "";
+                document.getElementById('NetworkType').value = "";
+                document.getElementById('Fingerprint').value = "";
+                document.getElementById('Price').value = "";
+
+            }
+
+
+            function saveData() {
+                // debugger;
+                var valid = false;
+                var company = $("#Company").val();
+                var modelName = $("#ModelName").val();
+                var ram = $("#Ram").val();
+                var internalStorage = $("#InternalStorage").val();
+                var exapandableMemory = $("#ExapandableMemory").val();
+                var display = $("#Display").val();
+                var rearCamera = $("#RearCamera").val();
+                var frontCamera = $("#FrontCamera").val();
+                var simType = $("#SimType").val();
+                var networkType = $("#NetworkType").val();
+                var fingerprint = $("#Fingerprint").val();
+                var price = $("#Price").val();
+
+                $('#btnEdit').hide();
+                $('#btnDelete').hide();
+
+                var jsonData = {
+
+                    Company: company,
+                    ModelName: modelName,
+                    Ram: ram,
+                    InternalStorage: internalStorage,
+                    ExapandableMemory: exapandableMemory,
+                    Display: display,
+                    RearCamera: rearCamera,
+                    FrontCamera: frontCamera,
+                    SimType: simType,
+                    NetworkType: networkType,
+                    Fingerprint: fingerprint,
+                    Price: price
+
+                };
+
+                // debugger;
+                $.ajax({
+                    url: "https://localhost:44330/Department/Add",
+                    type: "POST",
+                    datatype: "json",
+                    data: jsonData,
+                    success: function (response) {
+                        // debugger;
+                        alert("Record save successfully..");
+                        Clear();
+                        LoadData();
+                    },
+                    Error: function (err) {
+                    }
+                });
+            }
+
+
+
+            function GetId(id) {
+                $.ajax({
+                    url: 'https://localhost:44330/Department/GetId/' + id,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (response) {
+                        $('#Company').val(response.Company);
+                        $('#ModelName').val(response.ModelName);
+                        $('#Ram').val(response.Ram);
+                        $('#InternalStorage').val(response.InternalStorage);
+                        $('#ExapandableMemory').val(response.ExapandableMemory);
+                        $('#Display').val(response.Display);
+                        $('#RearCamera').val(response.RearCamera);
+                        $('#FrontCamera').val(response.FrontCamera);
+                        $('#SimType').val(response.SimType);
+                        $('#NetworkType').val(response.NetworkType);
+                        $('#Fingerprint').val(response.Fingerprint);
+                        $('#Price').val(response.Price);
+                        $('#Id').val(response.Id);
+
+                        $('#btnDelete').hide();
+                        $('#btnEdit').show();
+                        $('#btnSave').hide();
+
+                    }
+                });
+            }
+
+            function GetDeletedID(id) {
+                $.ajax({
+                    url: 'https://localhost:44330/Department/GetId/' + id,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (response) {
+                        $('#Company').val(response.Company);
+                        $('#ModelName').val(response.ModelName);
+                        $('#Ram').val(response.Ram);
+                        $('#InternalStorage').val(response.InternalStorage);
+                        $('#ExapandableMemory').val(response.ExapandableMemory);
+                        $('#Display').val(response.Display);
+                        $('#RearCamera').val(response.RearCamera);
+                        $('#FrontCamera').val(response.FrontCamera);
+                        $('#SimType').val(response.SimType);
+                        $('#NetworkType').val(response.NetworkType);
+                        $('#Fingerprint').val(response.Fingerprint);
+                        $('#Price').val(response.Price);
+
+
+
+                        $('#btnDelete').show();
+                        $('#Id').val(response.Id);
+
+
+                    }
+                });
+            }
+
+            function Delete() {
+                var id = $('#Id').val();
+                var jsondata = {
+                    id: id
+                }
+                $.ajax({
+                    url: 'https://localhost:44330/Department/Delete',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: jsondata,
+                    success: function (response) {
+                        alert('Record Deleted');
+                        LoadData();
+                        Clear();
+                    }
+                });
+            }
+
+            function Edit() {
+                var jsondata = {
+                    Id: $('#Id').val(),
+                    company: $('#Company').val(),
+                    modelName: $('#ModelName').val(),
+                    ram: $("#Ram").val(),
+                    internalStorage: $("#InternalStorage").val(),
+                    exapandableMemory: $("#ExapandableMemory").val(),
+                    display: $("#Display").val(),
+                    rearCamera: $("#RearCamera").val(),
+                    frontCamera: $("#FrontCamera").val(),
+                    simType: $("#SimType").val(),
+                    networkType: $("#NetworkType").val(),
+                    fingerprint: $("#Fingerprint").val(),
+                    price: $("#Price").val()
+                };
+
+                $.ajax({
+                    url: 'https://localhost:44365/Department/Edit',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: jsondata,
+                    success: function (response) {
+                        alert('Record Updated');
+                        LoadData();
+                        Clear();
+                    }
+                });
+            }
+        </script>
+    </head>
+<body>
+    <style>
+        body {
+            background-color: #f9fafb;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .form-card {
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 10px;
+            float: left;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            height: 32px;
+            padding: 4px 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 4px 14px;
+            font-size: 0.85rem;
+        }
+
+        .btn-row {
+            gap: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        table {
+            font-size: 0.9rem;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+    </style>
+    @*<div class="page-container">
+            <h2>Add New Phone</h2>
+
+            <div class="card form-card mb-4">
+                <div class="card-body">
+                    <form id="phoneForm" class="g-3">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="Company" class="form-label">Company</label>
+                                <input type="text" class="form-control" id="Company" name="Company" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="ModelName" class="form-label">Model name</label>
+                                <input type="text" class="form-control" id="ModelName" name="ModelName" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Ram" class="form-label">RAM</label>
+                                <input type="text" class="form-control" id="Ram" name="Ram" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="InternalStorage" class="form-label">Internal storage</label>
+                                <input type="text" class="form-control" id="InternalStorage" name="InternalStorage" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="ExapandableMemory" class="form-label">Expandable memory</label>
+                                <input type="text" class="form-control" id="ExapandableMemory" name="ExapandableMemory" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Display" class="form-label">Display</label>
+                                <input type="text" class="form-control" id="Display" name="Display" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="RearCamera" class="form-label">Rear camera</label>
+                                <input type="text" class="form-control" id="RearCamera" name="RearCamera" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="FrontCamera" class="form-label">Front camera</label>
+                                <input type="text" class="form-control" id="FrontCamera" name="FrontCamera" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="SimType" class="form-label">SIM type</label>
+                                <input type="text" class="form-control" id="SimType" name="SimType" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="NetworkType" class="form-label">Network type</label>
+                                <input type="text" class="form-control" id="NetworkType" name="NetworkType" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Fingerprint" class="form-label">Fingerprint</label>
+                                <input type="text" class="form-control" id="Fingerprint" name="Fingerprint" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Price" class="form-label">Price</label>
+                                <input type="text" class="form-control" id="Price" name="Price" />
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="Id" />
+
+                        <div class="d-flex align-items-center btn-row mt-2">
+                            <button type="button" id="BtnSave" class="btn btn-success">Save</button>
+                            <button type="button" id="btnEdit" class="btn btn-primary">Edit</button>
+                            <button type="button" id="btnDelete" class="btn btn-danger">Delete</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>*@
+
+    <div class="container-fluid py-4">
+        <h2>Add New Phone</h2>
+
+        <div class="row">
+
+            <div class="col-12 col-md-5 mb-4">
+
+                <div class="card form-card h-100">
+                    <div class="card-body">
+                        <form id="phoneForm" class="row g-3">
+                            <div class="col-md-6 mb-3">
+                                <label for="Company" class="form-label">Company</label>
+                                <input type="text" class="form-control" id="Company" name="Company" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="ModelName" class="form-label">Model name</label>
+                                <input type="text" class="form-control" id="ModelName" name="ModelName" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Ram" class="form-label">RAM</label>
+                                <input type="text" class="form-control" id="Ram" name="Ram" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="InternalStorage" class="form-label">Internal storage</label>
+                                <input type="text" class="form-control" id="InternalStorage" name="InternalStorage" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="ExapandableMemory" class="form-label">Expandable memory</label>
+                                <input type="text" class="form-control" id="ExapandableMemory" name="ExapandableMemory" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Display" class="form-label">Display</label>
+                                <input type="text" class="form-control" id="Display" name="Display" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="RearCamera" class="form-label">Rear camera</label>
+                                <input type="text" class="form-control" id="RearCamera" name="RearCamera" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="FrontCamera" class="form-label">Front camera</label>
+                                <input type="text" class="form-control" id="FrontCamera" name="FrontCamera" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="SimType" class="form-label">SIM type</label>
+                                <input type="text" class="form-control" id="SimType" name="SimType" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="NetworkType" class="form-label">Network type</label>
+                                <input type="text" class="form-control" id="NetworkType" name="NetworkType" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Fingerprint" class="form-label">Fingerprint</label>
+                                <input type="text" class="form-control" id="Fingerprint" name="Fingerprint" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="Price" class="form-label">Price</label>
+                                <input type="text" class="form-control" id="Price" name="Price" />
+                            </div>
+                        
+                       
+                            <input type="hidden" id="Id" />
+
+                         <div class="col-12 d-flex align-items-center btn-row mt-2">
+                        <button type="button" id="BtnSave" class="btn btn-success">Save</button>
+                        <button type="button" id="btnEdit" class="btn btn-primary">Edit</button>
+                        <button type="button" id="btnDelete" class="btn btn-danger">Delete</button>
+                         </div>
+                    </form>
+                
+                 </div>
+             </div>
+        </div>
+    </div>
+ </div>
+
+    <div class="col-12 col-md-7">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="mytable" class="table table-striped table-hover small-table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Company</th>
+                                <th>ModelName</th>
+                                <th>Ram</th>
+                                <th>InternalStorage</th>
+                                <th>ExpandableMemory</th>
+                                <th>Display</th>
+                                <th>RearCamera</th>
+                                <th>FrontCamera</th>
+                                <th>SimType</th>
+                                <th>NetworkType</th>
+                                <th>Fingerprint</th>
+                                <th>Price</th>
+                                <th style="width: 80px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
